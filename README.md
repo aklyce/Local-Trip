@@ -51,6 +51,7 @@ Anything prefixed `VITE_` is compiled into the JavaScript bundle, so the key is 
 | [OSRM demo server](https://project-osrm.org) | Driving route and time | none | Fair-use demo server, no uptime guarantee. Cities with no road connection show "No road route". |
 | [Groq](https://console.groq.com) | "Describe your trip" → form fields (`qwen/qwen3.8-27b`) | `VITE_GROQ_KEY` | Free tier is rate limited. Users can switch to the on-device model. |
 | [WebLLM](https://webllm.mlc.ai) | Same, on-device (`Qwen2.5-1.5B`) | none | Needs WebGPU (Chrome/Edge; Firefox gets the f32 build or a fallback message). ~1 GB download on first use, then cached. |
+| [Supabase](https://supabase.com) | Optional auth & per-user My Trips cloud sync | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Free tier (50,000 MAU, 500 MB DB). Protected by Postgres Row Level Security; without keys, trips stay local in IndexedDB. |
 
 Every request has a 10-second timeout. Each service loads and fails on its own, so one broken API never blanks the dashboard.
 
