@@ -18,3 +18,13 @@ One of our biggest lessons was that an API can return a successful response that
 We also learned how to keep a React app usable when several services load at once. Weather, events, holidays, and routes each have their own loading and error states. If one request fails, the other sections can still load, and the app can keep the last successful result for the section that failed. Using IndexedDB through Dexie taught us another lesson about saving data. A weather request can finish while someone is editing their packing list, so we used a transaction to read the latest saved checklist before adding suggestions. That preserves the changes the user just made.
 
 Finally, building **Describe your trip** showed us where AI fits into a form. A prompt like “Monterey this weekend” can save the user some typing, but relative dates still need to be resolved and checked. We made the suggested cities and dates editable and put them through the same validation as manual entries. That gave users a chance to catch a wrong date or destination before saving.
+
+### Key Limitations and Learnings
+
+The main limitations of AI integration were related to **computational performance and standardization**:
+
+- **Browser compatibility:** WebLLM is not supported by Firefox.
+- **Computational performance:** WebLLM takes a long time to process even simple tasks in Chrome and other supported browsers.
+- **User experience:** Users expect fast conversion of input into structured data. Long processing times create unnecessary friction.
+
+**Key takeaway:** Browser-based AI currently struggles to deliver the speed, compatibility, and consistency required for our use case.
